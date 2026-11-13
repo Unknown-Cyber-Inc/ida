@@ -124,10 +124,10 @@ the installer password in image history and shipped a `.env` with an API key).
 ```sh
 mkdir -p idasetup && cp /path/to/ida.run idasetup/ida.run      # git-ignored, bind-mounted at build time
 export IDA_PASSWORD='<installer password>'                      # BuildKit secret, not an ARG
-just docker-build 1.0.0                                         # -> virusbattleacr.azurecr.io/unknowncyber/ida:1.0.0
+just docker-build 1.0.0                                         # -> unknowncyberacr.azurecr.io/ida:1.0.0
 # equivalent to:
 # docker buildx build --secret id=ida_password,env=IDA_PASSWORD --build-arg IDA_KEYLESS=1 \
-#     -t virusbattleacr.azurecr.io/unknowncyber/ida:1.0.0 -f docker/Dockerfile .
+#     -t unknowncyberacr.azurecr.io/ida:1.0.0 -f docker/Dockerfile .
 ```
 
 Build arguments: `BASE_IMAGE` (default `…/unknowncyber/base:3.11.16`), `PYTHON_LIB` (the
