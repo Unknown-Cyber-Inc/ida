@@ -14,3 +14,7 @@ checksum
 
 # IDA installer is bind-mounted at build time, never committed
 idasetup/
+
+# Claude Code local state (worktrees, per-user settings)
+.claude/worktrees/
+**/.claude/settings.local.json
