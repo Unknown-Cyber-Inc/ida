@@ -39,3 +39,7 @@ Layering and the rules each layer follows:
 - `tests/stubs/` contains fake `ida_*`/`idc`/`idautils` modules that the test module puts on `sys.path`. When plugin code starts calling a new IDA API, add it to the matching stub.
 - The tests swap in an in-memory `FakeClient` by replacing `main_widget.MagicClient`. When you add a method to `MagicClient` that the UI calls, add it to `FakeClient` too.
 - `conftest.py` is intentionally empty. The test module sets the env vars itself (offscreen platform, brand on, fake key and host, temp config dir), so it can also run as `python tests/test_ui_smoke.py`.
+
+## Project management (`pm/`)
+
+Work to do, audits, remediation checklists and in-flight plans for this repo live in `pm/`: `backlog.md`, `audits/`, `remediation/` and `plans/` (see `pm/README.md` for what goes where). Read the relevant parts before starting work in an area so you don't redo or undo a known decision. Update them when you open or close an item, and run `handbook-sync` afterwards so the handbook backlog follows. Work that spans repos goes in the workspace-level `pm/` instead.
