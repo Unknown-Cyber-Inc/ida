@@ -1,7 +1,7 @@
 # vim: set ft=just:
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
-VERSION := "1.1.0"
+VERSION := "8.3.230609-uc2"
 
 @default:
     just --list
@@ -17,7 +17,7 @@ test:
     UNKNOWNCYBER_QT_BINDING=PyQt5 QT_QPA_PLATFORM=offscreen python3 -m pytest -q tests
 
 # Build the IDA docker image with the plugin baked in (needs idasetup/ida.run and $IDA_PASSWORD)
-docker-build TAG=VERSION IMAGE="virusbattleacr.azurecr.io/unknowncyber/ida":
+docker-build TAG=VERSION IMAGE="unknowncyberacr.azurecr.io/ida":
     test -f idasetup/ida.run || { echo "put the IDA installer at idasetup/ida.run"; exit 1; }
     test -n "${IDA_PASSWORD:-}" || { echo "export IDA_PASSWORD first (it is passed as a BuildKit secret)"; exit 1; }
     docker buildx build --secret id=ida_password,env=IDA_PASSWORD --build-arg IDA_KEYLESS=${IDA_KEYLESS:-1} \
