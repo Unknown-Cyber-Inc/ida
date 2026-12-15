@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Disassembly export: C++ procedure names keep everything outside their argument lists
+  (`ns::f(int)::g(char)` is exported as `ns::f::g`, previously `ns::f`).
+- Disassembly export: `is_library` and `is_thunk` are written as booleans instead of IDA's flag bits.
+- IDB upload: the temporary copy uses the open database's extension (`.idb` or `.i64`).
+
 ## 1.1.0 — 2026-10-07 — design 1b "Cards"
 
 Visual redesign of the panel to the Unknown Cyber brand handoff (dark "ink" surfaces, rounded cards).

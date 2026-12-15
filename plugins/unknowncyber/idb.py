@@ -31,6 +31,15 @@ class LoadedFile:
     file_type: str
 
     @property
+    def idb_extension(self) -> str:
+        """``.idb`` or ``.i64``, matching the open database.
+
+        This depends on which IDA opened the file, not on the file's bitness:
+        64-bit IDA (the only one since 9.0) uses ``.i64`` for 32-bit files too.
+        """
+        return ".idb" if self.idb_path.lower().endswith(".idb") else ".i64"
+
+    @property
     def binary_exists(self) -> bool:
         return bool(self.path) and os.path.isfile(self.path)
 

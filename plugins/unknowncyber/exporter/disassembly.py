@@ -217,8 +217,8 @@ def _export_function(func, imports, prolog) -> Dict:
 
     proc: Dict = {
         "blocks": [],
-        "is_library": func.flags & 0x4,  # FUNC_LIB
-        "is_thunk": func.flags & 0x80,  # FUNC_THUNK
+        "is_library": bool(func.flags & 0x4),  # FUNC_LIB
+        "is_thunk": bool(func.flags & 0x80),  # FUNC_THUNK
         "startEA": func.start_ea,
         "endEA": func.end_ea,
         "procedure_name": prolog.function_name(func.start_ea),

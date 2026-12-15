@@ -58,6 +58,10 @@ REGISTER_NAMES = (
 ).split()
 
 _PARENS_RE = re.compile(r"\(.*\)")
+# Parenthesised text that is part of a C++ name rather than an argument list.
+_NAME_PARENS = r"\(anonymous namespace\)|\boperator\(\)"
+# One innermost argument list; group 1 is set when the match is part of the name and must be kept.
+_ARGUMENTS_RE = re.compile(rf"({_NAME_PARENS})|\((?:{_NAME_PARENS}|[^()])*\)")
 _ST_RE = re.compile(r"st\(([1-7])\)")
 
 
@@ -93,8 +97,17 @@ def strip_parens(text: str) -> str:
     return _PARENS_RE.sub("", text)
 
 
+def strip_arguments(name: str) -> str:
+    """Remove each argument list but keep what follows it: ``ns::f(int)::g(char)`` → ``ns::f::g``."""
+    while True:
+        stripped = _ARGUMENTS_RE.sub(lambda m: m.group(1) or "", name)
+        if stripped == name:
+            return name
+        name = stripped  # removing the innermost lists exposes the ones around them
+
+
 def function_name(ea: int) -> str:
-    return strip_parens(demangle(idc.get_func_name(ea)))
+    return strip_arguments(demangle(idc.get_func_name(ea)))
 
 
 # --------------------------------------------------------------------------
