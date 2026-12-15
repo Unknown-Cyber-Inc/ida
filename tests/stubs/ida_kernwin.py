@@ -99,7 +99,8 @@ class PluginForm:
 
     def Show(self, caption, options=0):  # noqa: N802
         _widgets[caption] = self
-        self.OnCreate(QtWidgets.QWidget()) if hasattr(self, "OnCreate") else None
+        self._host = QtWidgets.QWidget()  # IDA owns this widget; unreferenced, Python would delete it and the panel
+        self.OnCreate(self._host) if hasattr(self, "OnCreate") else None
         return 1
 
     def GetWidget(self):  # noqa: N802

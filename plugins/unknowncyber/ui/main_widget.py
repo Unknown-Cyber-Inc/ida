@@ -503,7 +503,7 @@ class MainPanel(QtWidgets.QWidget):
         client, loaded = self._client, self._loaded
         assert client is not None and loaded is not None
         workdir = tempfile.mkdtemp(prefix="unknowncyber-idb-")
-        copy_path = os.path.join(workdir, f"{loaded.md5}.i64")
+        copy_path = os.path.join(workdir, f"{loaded.md5}{loaded.idb_extension}")
         try:
             idb.save_database_copy(copy_path)
         except Exception as exc:  # noqa: BLE001
