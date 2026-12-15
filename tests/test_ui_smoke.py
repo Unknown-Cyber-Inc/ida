@@ -86,7 +86,7 @@ class FakeClient:
 
     def list_file_matches(self, binary_id, page=1):
         self._log("list_file_matches", binary_id, page)
-        return [models.FileMatch(SHA1_OTHER, 0.91, ["other.exe"])]
+        return [models.FileMatch(SHA1_OTHER, 0.91, "other.exe")]
 
     def list_file_notes(self, binary_id):
         return list(self.notes["file"])
