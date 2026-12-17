@@ -28,8 +28,16 @@ USER root
 
 # Runtime libraries IDA links against: Qt/X11 for the GUI and libsecret
 # (ida64 itself needs libsecret-1.so.0 for its credential storage).
+#
+# vim comes with the base image and nothing here uses it; it is purged because
+# it was 72 of the 197 findings that failed the bundle's image scan.  The
+# upgrade picks up Debian security updates published since the base image was
+# built.  Build with --pull --no-cache for a release: a cached copy of this
+# layer skips them.
 RUN set -eu \
     && apt-get update \
+    && apt-get -y purge vim vim-common vim-runtime \
+    && apt-get -y upgrade \
     && apt-get install -y --no-install-recommends \
         ca-certificates libsecret-1-0 \
         libdbus-1-3 libgl1 libglu1 libglx-mesa0 libxkbcommon-x11-0 \
